@@ -98,6 +98,21 @@ read-only and uses the same `gmail.readonly` token as `audit.py`.
    file, delete every filter in Gmail, then Import `mailFilters-pruned.xml`.
    Keep the original export: importing it restores the old set.
 
+   > **Warning:** with hundreds of filters, this can go wrong partway. Gmail
+   > has been seen to delete only some of them, stop an import before the end,
+   > and show or export an incomplete list. Until the import finishes, mail
+   > arrives unfiltered, and any forwarding filters stop forwarding.
+   >
+   > - If you only have a few filters to remove, delete those by hand instead.
+   > - Before you start, check that the backup holds as many `<entry>` items as
+   >   you have filters.
+   > - After deleting, reload the page and repeat until no filters are listed.
+   >   Leave **Blocked addresses** alone: they aren't in the export.
+   > - After importing, wait a few minutes, reload, export again and compare the
+   >   number of filters with the pruned file. A low count can be an incomplete
+   >   list, so check more than once before importing anything again: a second
+   >   import can create duplicates.
+
 ## Tuning
 
 The staleness/revival/scope rules live as plain constants at the top of
